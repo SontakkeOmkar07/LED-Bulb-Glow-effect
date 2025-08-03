@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess a Number</title>
+</head>
+<style>
+    /* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1e3c72, #2a5298);
+  height: 100vh;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Game wrapper */
+.game-wrapper {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Title */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Game content */
+.game-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hint-text {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #e0e0e0;
+}
+
+/* Form styling */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+input[type="text"] {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 250px;
+  outline: none;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  background-color: #4ade80;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #22c55e;
+}
+
+.feedback {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  min-height: 30px;
+}
+
+.info-box {
+  margin-top: 25px;
+  text-align: left;
+  width: 100%;
+  max-width: 250px;
+  font-size: 0.95rem;
+}
+
+</style>
+<body>
+  <div class="game-wrapper">
+    <h1>🎯 Guess a Number</h1>
+    <div class="game-box">
+      <p class="hint-text">I'm thinking of a number between <strong>1</strong> and <strong>100</strong>.</p>
+      
+      <form id="guessForm">
+        <input type="text" id="guessInput" placeholder="Your guess..." autocomplete="off" />
+        <button type="submit" id="checkBtn">Check</button>
+      </form>
+
+      <p id="feedback" class="feedback">Start guessing...</p>
+
+      <div class="info-box">
+        <p>🔁 Attempts: <span id="attempts">0</span></p>
+        <p>📝 Current Guess: <span id="guesses">-</span></p>
+        <p>📜 Previous Guesses: <span id="prevGuesses">None</span></p>
+        <p>🎯 Remaining Guesses: <span id="remaining">10</span></p>
+        <button style="text-align: center;">New Game</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+    const randomNum = parseInt(Math.random()*100 +1);
+    const userInput = document.querySelector('#guessInput')
+    const submitBtn = document.querySelector('#checkBtn')
+    const attempts= document.querySelector('#attempts')
+    const feedback = document.querySelector('#feedback')
+    const prevGuesses = document.querySelector('#prevGuesses')
+
+    checkBtn.addEventListener('click',(e) =>{
+      e.preventDefault();
+      const guess = parseInt(userInput.value);
+      if(isNaN(guess) || guess < 1 || guess > 100) {
+        feedback.textContent = "Please enter a valid number between 1 and 100.";
+        return;
+      }
+      let currentGuesses = prevGuesses.textContent === "None" ? [] : prevGuesses.textContent.split(',').map(Number);
+      currentGuesses.push(guess);
+      prevGuesses.textContent = currentGuesses.join(', ');
+      attempts.textContent = currentGuesses.length;
+      userInput.value = '';
+      userInput.focus();
+      if(guess === randomNum) {
+        feedback.textContent = `🎉 Congratulations! You guessed the number ${randomNum} correctly!`;
+        feedback.style.color = 'green';
+        submitBtn.disabled = true;
+      } else if(guess < randomNum) {
+        feedback.textContent = "📉 Too low! Try again.";
+        feedback.style.color = 'orange';
+      } else {
+        feedback.textContent = "📈 Too high! Try again.";
+        feedback.style.color = 'orange';
+      }
+      const remainingGuesses = 10 - currentGuesses.length;
+      document.querySelector('#remaining').textContent = remainingGuesses;
+      if(remainingGuesses <= 0) {
+        feedback.textContent = `❌ Game over! The number was ${randomNum}.`;
+        feedback.style.color = 'red';
+        submitBtn.disabled = true;
+      }
+      document.querySelector('#guesses').textContent = guess;
+      if(remainingGuesses <= 0) {
+        document.querySelector('#guessInput').disabled = true;
+      }
+      if(currentGuesses.length >= 10) {
+        submitBtn.disabled = true;
+        userInput.disabled = true;
+        feedback.textContent = `❌ You've used all your attempts! The number was ${randomNum}.`;
+        feedback.style.color = 'red';
+      }
+      if(currentGuesses.length === 1) {
+        document.querySelector('#prevGuesses').textContent = guess;
+      } else {
+        document.querySelector('#prevGuesses').textContent = currentGuesses.join(', ');
+      }
+      attempts.textContent = currentGuesses.length;
+      document.querySelector('#remaining').textContent = 10 - currentGuesses.length;
+      userInput.value = '';
+      userInput.focus();
+    });
+      const div = document.querySelector('.info-box')
+      div.querySelector('button').addEventListener('click', () => {
+        location.reload();
+        userInput.disabled = false;
+        submitBtn.disabled = false;
+        feedback.textContent = "Start guessing...";
+        feedback.style.color = 'black';
+        feedback.style.padding = '0';
+        feedback.style.marginTop = '20px';
+        feedback.style.fontSize = '1.1rem';
+        feedback.style.fontWeight = '600';
+        feedback.style.minHeight = '30px';
+        attempts.textContent = 0;
+        prevGuesses.textContent = "None";
+        document.querySelector('#guesses').textContent = '-';
+        document.querySelector('#remaining').textContent = 10;
+        document.querySelector('#guessInput').value = '';
+        document.querySelector('#guessInput').focus();
+        document.querySelector('#guessInput').disabled = false;
+        document.querySelector('#checkBtn').disabled = false;
+        document.querySelector('#guessInput').focus();
+        
+      });
+     
+
+
+
+     
+
+
+
+
+
+        
+
+       
+
+
+  
+
+
+
+</script>
+</html>

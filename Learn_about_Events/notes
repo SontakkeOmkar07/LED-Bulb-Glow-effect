@@ -1,0 +1,15 @@
+//types of events
+// 1. Mouse Events
+// 2. Keyboard Events
+// 3. Form Events
+// 4. Window Events
+// 5. Touch Events
+// 6. Clipboard Events
+// 7. Media Events
+// 8. Drag and Drop Events
+//etc
+
+//isme ham type,timestamp, target,defaultPrevented, 
+//toElement,srcElement,currentTarget
+//altKey,shiftKey,ctrlKey,keyCode
+////ye padhenge jyada important hai

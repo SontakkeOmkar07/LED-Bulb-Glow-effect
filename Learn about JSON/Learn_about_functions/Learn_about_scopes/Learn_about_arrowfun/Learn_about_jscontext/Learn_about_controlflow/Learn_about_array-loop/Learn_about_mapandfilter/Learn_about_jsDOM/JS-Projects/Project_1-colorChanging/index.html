@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    .button {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 20px;
+      cursor: pointer;
+      border: 2px solid #000;
+    }
+
+    #blue {
+      background-color: rgb(0, 0, 255);
+    }
+
+    #orange {
+      background-color: orange;
+    }
+
+    #yellow {
+      background-color: yellow;
+    }
+
+    #purple {
+      background-color: purple;
+    }
+
+    h2 {
+      font-weight: normal;
+      margin-top: 30px;
+    }
+
+    h2 span {
+      display: block;
+      margin-top: 10px;
+      font-size: 16px;
+      color: #444;
+    }
+  </style>
+
+  <body>
+    <h1>Color Changing Switcher -></h1>
+    <div class="container">
+      <span class="button" id="blue"></span>
+      <span class="button" id="orange"></span>
+      <span class="button" id="yellow"></span>
+      <span class="button" id="purple"></span>
+      <h2>
+        Try clicking on one of the color above
+        <span>to change the background color of this page!</span>
+      </h2>
+    </div>
+  </body>
+  <script>
+    const buttons = document.querySelectorAll(".button");
+    console.log(buttons);
+
+    const body = document.querySelector("body");
+    console.log(body);
+
+    buttons.forEach(function (button) {
+      console.log(button);
+
+      button.addEventListener("click", function (e) {
+        console.log(e);
+        console.log(e.target);
+
+        const colorId = e.target.id;
+        console.log(colorId);
+
+        /*switch (colorId) {
+      case  "red":
+        body.style.backgroundColor = colorId;
+        break;
+      case "blue":
+        body.style.backgroundColor = colorId;
+        break;
+      case  "orange":
+        body.style.backgroundColor = colorId;
+        break;
+      case  "yellow":
+        body.style.backgroundColor = colorId;
+        break;
+      case "purple":
+        body.style.backgroundColor =colorId;
+        break;
+      default:
+        body.style.backgroundColor = "white"; // agar koi color id nahi milta to body ka background color white ho jayega
+        break;
+    }
+        */
+        if (colorId === "blue") {
+          body.style.backgroundColor = colorId;
+        } else if (colorId === "orange") {
+          body.style.backgroundColor = colorId;
+        } else if (colorId === "yellow") {
+          body.style.backgroundColor = colorId;
+        } else if (colorId === "purple") {
+          body.style.backgroundColor = colorId;
+        } else {
+          body.style.backgroundColor = "white"; // agar koi color id nahi milta to body ka background color white ho jayega
+        }
+      });
+    });
+  </script>
+</html>

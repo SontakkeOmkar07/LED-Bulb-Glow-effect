@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f3f4f6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        margin: 0;
+      }
+
+      .bmi-container {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        width: 400px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .bmi-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .bmi-container input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      .bmi-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #4f46e5;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background-color 0.3s;
+      }
+
+      .bmi-container button:hover {
+        background-color: #4338ca;
+      }
+
+      .result {
+        margin-top: 20px;
+        font-size: 18px;
+        color: red;
+      }
+
+      .info-guide {
+        max-width: 600px;
+        background: #fff;
+        padding: 30px 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        color: #333;
+      }
+
+      .info-guide h3 {
+        margin-bottom: 15px;
+        color: #111827;
+        font-size: 20px;
+      }
+
+      .info-guide ul {
+        padding-left: 20px;
+      }
+
+      .info-guide li {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+
+      .info-guide strong {
+        color: #4f46e5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bmi-container">
+      <h2>BMI Calculator</h2>
+      <form action="submit">
+        <input type="text" class="height" placeholder="Enter height in cm" />
+        <input type="text" class="weight" placeholder="Enter weight in kg" />
+        <button type="submit">Calculate BMI</button>
+        <div class="result"></div>
+      </form>
+    </div>
+
+    <div class="info-guide">
+      <h3>BMI Information Guide</h3>
+      <ul>
+        <li><strong>Below 18.5:</strong> Underweight</li>
+        <li><strong>18.5 – 24.9:</strong> Normal weight</li>
+        <li><strong>25 – 29.9:</strong> Overweight</li>
+        <li><strong>30 and above:</strong> Obese</li>
+      </ul>
+    </div>
+  </body>
+  <script>
+    const form = document.querySelector("form");
+    const button = document.querySelector("button");
+    const result = document.querySelector(".result");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const height = parseInt(document.querySelector(".height").value);
+      const weight = parseInt(document.querySelector(".weight").value);
+
+      if (height === ''|| height<= 0 || isNaN(height)) {
+        
+        const height=result.innerHTML =  `Please enter a valid height`;
+        height.style.color = "red";
+      } 
+      else if(height === " " && weight === " ") {
+        result.innerHTML = `Please enter both valid height and weight`;
+        result.style.color = "red";
+      }
+      else if ( weight === "" || weight <= 0 || isNaN(weight)) {
+        result.innerHTML = `Please enter a valid weight`;
+        
+      } else if (!height || !weight) {
+        result.innerHTML = `Please enter both height and weight`;
+      } else if (height < 100 || height > 250) {
+        result.innerHTML = `Height should be between 100 cm and 250 cm`;
+      } else if (weight < 30 || weight > 300) {
+        result.innerHTML = `Weight should be between 30 kg and 300 kg`;
+      } else {
+        const bmi = (weight / ((height * height) / 10000)).toFixed(2);
+        if(bmi<18.5){
+          result.innerHTML = `Your BMI is: <span style="color: blue;">${bmi}</span> <br> <span>You are in Underweight.</span>`;
+
+        }
+        else if(bmi>=18.5 && bmi<=24.9){
+          result.innerHTML = `Your BMI is: <span style="color: green;">${bmi}</span> <br> <span>You are in Normal weight.</span>`;
+
+        }
+        else if(bmi>=25 && bmi<=29.9){
+          result.innerHTML = `Your BMI is: <span style="color: orange;">${bmi}</span> <br> <span>You are in Overweight.</span>`;
+
+        }
+        else{
+          result.innerHTML = `Your BMI is: <span style="color: red;">${bmi}</span> <br> <span>You are in Obese.</span>`;
+
+        }
+        
+
+
+      }
+    });
+  </script>
+</html>
